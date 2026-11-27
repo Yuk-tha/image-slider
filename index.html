@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="slider-container">
+
+        <h1>Image Slider</h1>
+        <p class="subtitle">Explore beautiful moments</p>
+
+        <div class="slider">
+
+            <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+
+            <div class="slides">
+                <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200" class="slide active" alt="Mountain landscape">
+
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200" class="slide" alt="Nature landscape">
+
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200" class="slide" alt="Beach landscape">
+
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200" class="slide" alt="Sunrise landscape">
+            </div>
+
+            <button class="nav-btn next" id="nextBtn">&#10095;</button>
+
+            <div class="slide-counter" id="slideCounter">
+                01 / 04
+            </div>
+
+        </div>
+
+        <div class="dots" id="dots"></div>
+
+        <div class="controls">
+            <button id="playPauseBtn">Pause</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

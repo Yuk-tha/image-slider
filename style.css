@@ -1,0 +1,243 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1686a8;
+    --secondary: #d71927;
+    --accent: #8b5a3c;
+    --dark: #172b35;
+    --light: #f3f8fa;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(circle at top left, #d8edf3, transparent 45%),
+        linear-gradient(135deg, #f3f8fa, #e6eff2);
+}
+
+.slider-container {
+    width: 100%;
+    max-width: 1000px;
+    padding: 35px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid rgba(22, 134, 168, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(23, 43, 53, 0.12);
+}
+
+h1 {
+    color: var(--primary);
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #788991;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #e5edf0;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.slides {
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: fadeEffect 0.6s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes fadeEffect {
+    from {
+        opacity: 0.5;
+        transform: scale(1.03);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+.slide-counter {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: rgba(139, 90, 60, 0.9);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    backdrop-filter: blur(8px);
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border: none;
+    border-radius: 50%;
+    background: #c8d9df;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot:hover {
+    background: var(--accent);
+    transform: scale(1.2);
+}
+
+.dot.active {
+    width: 32px;
+    border-radius: 10px;
+    background: var(--primary);
+}
+
+.controls button {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 30px;
+    background: var(--secondary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.controls button:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(139, 90, 60, 0.25);
+}
+
+@media (max-width: 768px) {
+    .slider-container {
+        padding: 22px;
+    }
+
+    .slider {
+        height: 350px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .slider-container {
+        padding: 15px;
+        border-radius: 18px;
+    }
+
+    .slider {
+        height: 260px;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
+    .slide-counter {
+        bottom: 12px;
+        right: 12px;
+        font-size: 11px;
+    }
+}
